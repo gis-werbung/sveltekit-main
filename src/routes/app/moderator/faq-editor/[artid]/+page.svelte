@@ -26,7 +26,8 @@
 
 	let { data }: PageProps = $props();
 
-	const large = new MediaQuery("min-width: 40rem");
+	const xlarge = new MediaQuery("min-width: 80rem");
+	const small = new MediaQuery("min-width: 40rem");
 
 	let lastTitle = $state(data.title);
 	let lastDescription = $state(data.description);
@@ -58,7 +59,7 @@
 
 	$effect(() => {
 		const title = edit.fields.title.value() || "<unbenannt>";
-		replaceTitle(large.current ? title : cutTextOffAfter(title, 24));
+		replaceTitle(xlarge.current ? title : cutTextOffAfter(title, 24));
 	});
 </script>
 
@@ -137,18 +138,18 @@
 	<MarkdownEditor {...edit.fields.content.as("text")} defaultContent={data.content}>
 		{#snippet buttons()}
 			<InputGroupButton
-				size="sm"
+				size={small.current ? "sm" : "icon-sm"}
 				variant="default"
 				type="submit"
 				disabled={dataUnchanged}
 				title="Speichern"
 			>
 				<SaveIcon />
-				Speichern
+				<span class="not-sm:sr-only">Speichern</span>
 			</InputGroupButton>
 
 			<InputGroupButton
-				size={large.current ? "sm" : "icon-sm"}
+				size={xlarge.current ? "sm" : "icon-sm"}
 				class="text-foreground"
 				variant="outline"
 				title="Artikel öffnen"
@@ -164,11 +165,11 @@
 				}}
 			>
 				<SquareArrowOutUpRight />
-				<span class="not-lg:hidden">Öffnen</span>
+				<span class="not-xl:sr-only">Öffnen</span>
 			</InputGroupButton>
 
 			<InputGroupButton
-				size={large.current ? "sm" : "icon-sm"}
+				size={xlarge.current ? "sm" : "icon-sm"}
 				class="text-destructive"
 				variant="outline"
 				title="Änderungen zurücksetzen"
@@ -176,7 +177,7 @@
 				onclick={reset}
 			>
 				<UndoIcon />
-				<span class="not-lg:hidden">Zurücksetzen</span>
+				<span class="not-xl:sr-only">Zurücksetzen</span>
 			</InputGroupButton>
 		{/snippet}
 	</MarkdownEditor>

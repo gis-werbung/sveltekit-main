@@ -14,6 +14,8 @@
 		ImageIcon,
 		ItalicIcon,
 		LinkIcon,
+		List,
+		ListOrdered,
 		UnderlineIcon
 	} from "@lucide/svelte";
 	import { Separator } from "./ui/separator";
@@ -65,6 +67,24 @@
 		title="Bild"
 	>
 		<ImageIcon />
+	</InputGroup.Button>
+
+	<Separator orientation="vertical" class="data-[orientation=vertical]:h-6" />
+
+	<InputGroup.Button
+		size="icon-sm"
+		onclick={() => insert("- Eintrag 1\n- Eintrag 2")}
+		title="Liste"
+	>
+		<List />
+	</InputGroup.Button>
+
+	<InputGroup.Button
+		size="icon-sm"
+		onclick={() => insert("1. Eintrag 1\n2. Eintrag 2")}
+		title="Durchnummerierte Liste"
+	>
+		<ListOrdered />
 	</InputGroup.Button>
 {/snippet}
 
